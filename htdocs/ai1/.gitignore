@@ -1,0 +1,8 @@
+# Password database lokal, jangan ke GitHub
+koneksi.local.php
+
+# File sistem / editor
+Thumbs.db
+.DS_Store
+.vscode/
+*.log
