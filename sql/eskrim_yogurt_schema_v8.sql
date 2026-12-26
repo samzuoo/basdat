@@ -29,7 +29,6 @@ CREATE TABLE rasa (
 CREATE TABLE topping (
   id_topping      INT          NOT NULL AUTO_INCREMENT PRIMARY KEY,
   nama_topping    VARCHAR(40)  NOT NULL UNIQUE,
-  jenis           ENUM('Buah','Cokelat','Kacang','Biskuit','Permen','Saus','Lainnya') NOT NULL,
   harga           INT          NOT NULL DEFAULT 0
 ) ENGINE=InnoDB;
 
