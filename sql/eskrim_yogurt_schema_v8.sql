@@ -157,3 +157,42 @@ INSERT INTO topping (nama_topping, jenis, harga) VALUES
 ('Maple Syrup',      'Saus',    6000),
 ('Honey',            'Saus',    5000);
 
+CREATE TRIGGER trg_orders_bi BEFORE INSERT ON orders
+FOR EACH ROW
+  SET NEW.nomor_antrian = (SELECT COALESCE(MAX(nomor_antrian), 0) + 1
+                             FROM orders
+                            WHERE tanggal_order = DATE(NEW.dibuat_pada));
+
+UPDATE orders SET nomor_antrian = 1 WHERE id_order = 1;
+
+CREATE OR REPLACE VIEW v_subtotal_item AS
+SELECT ip.id_item, ip.id_order,
+       (p.harga_dasar + u.tambahan_harga
+        + COALESCE((SELECT SUM(it.jumlah * t.harga)
+                      FROM item_topping it
+                      JOIN topping t ON t.id_topping = it.id_topping
+                     WHERE it.id_item = ip.id_item), 0)
+       ) * ip.kuantitas AS subtotal
+FROM item_pesanan ip
+JOIN produk p ON p.id_produk = ip.id_produk
+JOIN ukuran u ON u.id_ukuran = ip.id_ukuran;
+
+CREATE OR REPLACE VIEW v_detail_pesanan AS
+SELECT o.id_order, o.id_pelanggan, pl.nama_pelanggan, pl.nomor_hp,
+       o.tanggal_order, o.nomor_antrian,
+       ip.id_item, p.nama_produk, u.nama_ukuran, r.nama_rasa,
+       COALESCE((SELECT GROUP_CONCAT(CONCAT(t.nama_topping, ' x', it.jumlah)
+                        ORDER BY t.nama_topping SEPARATOR ', ')
+                   FROM item_topping it
+                   JOIN topping t ON t.id_topping = it.id_topping
+                  WHERE it.id_item = ip.id_item), '-') AS topping,
+       ip.kuantitas, v.subtotal, o.total_harga
+FROM orders o
+JOIN pelanggan pl      ON pl.id_pelanggan = o.id_pelanggan
+JOIN item_pesanan ip   ON ip.id_order = o.id_order
+JOIN produk p          ON p.id_produk = ip.id_produk
+JOIN ukuran u          ON u.id_ukuran = ip.id_ukuran
+JOIN rasa r            ON r.id_rasa = ip.id_rasa
+JOIN v_subtotal_item v ON v.id_item = ip.id_item;
+
+SHOW FULL TABLES WHERE Table_type = 'VIEW';
