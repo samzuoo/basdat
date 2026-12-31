@@ -1,0 +1,109 @@
+/* Gaya tambahan di atas template Sarab (sarab/css/style.css). */
+
+body { background: var(--cream); display: flex; flex-direction: column; min-height: 100vh; }
+body > main:not(.ek-center):not(.ek-title) { flex: 1 0 auto; width: 100%; }
+main.ek-center { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+
+/* ---- halaman judul ---- */
+.ek-title-page { background: radial-gradient(circle at 50% 30%, #fff 0%, var(--cream2) 100%); }
+.ek-title { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px 16px; }
+.ek-title-art { width: 132px; height: 132px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; color: #fff; background: linear-gradient(135deg, var(--primary), var(--secondary)); box-shadow: 0 18px 50px rgba(232, 40, 26, .35); margin-bottom: 22px; }
+.ek-title-name { font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 900; line-height: 1; margin-bottom: 12px; }
+.ek-title-sub { max-width: 420px; color: #666; margin-bottom: 28px; }
+.ek-start { font-size: 1.05rem; padding: 16px 46px; }
+
+/* ---- login ---- */
+.ek-login { width: 100%; max-width: 420px; }
+
+/* ---- navbar tambahan ---- */
+.ek-user { font-size: .85rem; font-weight: 500; color: var(--dark); }
+.ek-logout { font-size: .84rem; color: #777; padding: 8px 10px; }
+.ek-logout:hover { color: var(--primary); }
+.ek-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; margin-left: 6px; border-radius: 10px; background: #fff; color: var(--primary); font-size: .7rem; font-weight: 800; }
+
+/* ---- konten ---- */
+.ek-hero { background: var(--cream2); padding: 64px 0 56px; }
+.ek-hero-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; max-width: 640px; margin-bottom: 14px; }
+.ek-hero-sub { max-width: 560px; color: #666; margin-bottom: 26px; }
+.ek-sec { padding: 56px 0; }
+.ek-sec-alt { background: var(--light); }
+.ek-h { font-size: 1.8rem; font-weight: 900; margin-bottom: 8px; }
+.ek-lead { color: #666; max-width: 640px; margin-bottom: 24px; }
+.ek-card { background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 6px 24px rgba(0, 0, 0, .07); }
+.ek-produk { display: flex; align-items: center; gap: 16px; }
+.ek-produk-ico { width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: var(--primary); background: rgba(232, 40, 26, .1); flex-shrink: 0; }
+.ek-price { font-weight: 700; color: var(--primary); }
+.ek-price-sm { font-weight: 600; color: var(--dark); font-size: .86rem; white-space: nowrap; }
+.ek-chip { background: #fff; border: 2px solid #f0e4d3; border-radius: 50px; padding: 7px 18px; font-size: .88rem; }
+.ek-list { list-style: none; padding: 0; margin: 0; }
+.ek-list li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #eee; font-size: .9rem; }
+.ek-list li:last-child { border-bottom: 0; }
+.ek-steps { padding-left: 1.2rem; max-width: 560px; }
+.ek-steps li { margin-bottom: 8px; }
+.ek-btn-ghost { display: inline-flex; align-items: center; gap: 9px; border: 2px solid var(--primary); color: var(--primary); background: transparent; border-radius: 50px; padding: 12px 26px; font-weight: 600; font-size: .93rem; cursor: pointer; font-family: "Poppins", sans-serif; }
+.ek-btn-ghost:hover { background: var(--primary); color: #fff; }
+.ek-footer { background: var(--dark); padding: 40px 0; margin-top: auto; }
+
+/* ---- halaman pesan ---- */
+.ek-ringkas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.ek-ringkas-isi { font-size: 1.4rem; font-weight: 700; color: var(--dark); }
+
+/* ---- popup ---- */
+.ek-modal { position: fixed; inset: 0; z-index: 99999; background: rgba(0, 0, 0, .78); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.ek-modal[hidden] { display: none; }
+.ek-box { background: #fff; border-radius: 20px; width: 100%; max-width: 640px; max-height: 92vh; overflow: hidden; padding: 26px; position: relative; display: flex; flex-direction: column; }
+.ek-box > .ek-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 4px; }
+.ek-box form { flex-shrink: 0; }
+.ek-foot { flex-shrink: 0; }
+.ek-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #f3f3f3; color: #555; }
+.ek-close:hover { background: var(--primary); color: #fff; }
+.ek-progress { display: flex; gap: 6px; list-style: none; padding: 0; margin: 12px 0 18px; counter-reset: s; }
+.ek-progress li { flex: 1; text-align: center; font-size: .75rem; padding: 6px 0; border-radius: 8px; background: #f3f3f3; color: #999; counter-increment: s; }
+.ek-progress li::before { content: counter(s) ". "; }
+.ek-progress li.on { background: var(--primary); color: #fff; font-weight: 600; }
+.ek-progress li.done { background: rgba(232, 40, 26, .12); color: var(--primary); }
+.ek-pilih { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.ek-opsi { border: 2px solid #eee; border-radius: 12px; padding: 12px 14px; background: #fff; text-align: left; cursor: pointer; font-family: "Poppins", sans-serif; font-size: .88rem; color: var(--dark); }
+.ek-opsi small { display: block; color: #888; margin-top: 2px; }
+.ek-opsi:hover { border-color: #f1b3ad; }
+.ek-opsi.on { border-color: var(--primary); background: rgba(232, 40, 26, .06); }
+.ek-opsi:focus-visible, .ek-close:focus-visible, .ek-step button:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+.ek-jenis { font-size: .8rem; font-weight: 600; color: #888; margin: 14px 0 6px; }
+.ek-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px dashed #eee; font-size: .9rem; }
+.ek-step { display: inline-flex; align-items: center; gap: 8px; }
+.ek-step button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #ddd; background: #fff; font-weight: 700; line-height: 1; }
+.ek-step button:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.ek-step button:disabled { opacity: .35; }
+.ek-step span { min-width: 20px; text-align: center; font-weight: 600; }
+.ek-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #eee; }
+.ek-preview { font-size: .85rem; color: #777; }
+.ek-preview strong { display: block; font-size: 1.25rem; color: var(--dark); }
+.ek-error { background: #fdecea; color: #b3261e; border-radius: 10px; padding: 9px 13px; font-size: .85rem; margin-top: 12px; }
+.ek-error[hidden] { display: none; }
+.ek-cup { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f1f1; }
+.ek-cup:last-child { border-bottom: 0; }
+.ek-qty { background: var(--secondary); color: var(--dark); border-radius: 8px; padding: 1px 8px; font-size: .78rem; font-weight: 700; margin-left: 4px; }
+.ek-hapus { border: 0; background: none; color: #b3261e; font-size: .8rem; padding: 4px 0; }
+.ek-kosong { text-align: center; color: #888; padding: 28px 0; }
+.ek-total { display: flex; justify-content: space-between; border-top: 2px solid #eee; margin-top: 10px; padding-top: 12px; font-weight: 700; font-size: 1.05rem; }
+
+/* ---- nomor antrian ---- */
+.ek-antrian { max-width: 560px; margin: 0 auto; text-align: center; }
+.ek-ok { font-size: 3rem; color: var(--green); }
+.ek-nomor { font-family: "Playfair Display", serif; font-weight: 900; font-size: clamp(5rem, 22vw, 8rem); line-height: 1; color: var(--primary); }
+.ek-nomor-kecil { display: inline-block; background: var(--primary); color: #fff; font-weight: 700; border-radius: 50px; padding: 4px 16px; font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+
+.ek-card.ek-ringkas {
+  max-width: 100%;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.ek-ringkas .btn-red,
+.ek-ringkas .ek-btn-ghost {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}

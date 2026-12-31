@@ -1,0 +1,67 @@
+/* Tema pastel Fantastic Four: dominan biru muda */
+:root {
+  --primary: #2f7fb5;
+  --biru: #a9d8f5;
+  --biru-muda: #e8f5fd;
+  --pink: #ffdbe5;
+  --mint: #d8f2e6;
+  --krem: #fff5d6;
+  --ungu: #e9e0fa;
+  --teks: #1f4e73;
+  --bs-primary: #2f7fb5;
+  --bs-danger: #2f7fb5;
+}
+body { background: #f7fcff !important; }
+.navbar, #nav { background: #dff1fc !important; }
+.bico { background: linear-gradient(135deg, #8fcdf2, #ffc4d6) !important; }
+.bname, .ek-h, .ek-hero-title { color: var(--teks) !important; }
+.slbl, .ek-price, .ek-price-sm, .ek-logout:hover { color: var(--primary) !important; }
+.nav-link:hover, .nav-link.active { color: var(--primary) !important; }
+.nav-link::after { background: var(--primary) !important; }
+
+.ek-hero { background: linear-gradient(120deg, #cde9fb, #e9e0fa 60%, #ffdbe5) !important; }
+.ek-sec-alt { background: var(--biru-muda) !important; }
+.ek-card { background: #fff !important; border-color: var(--biru) !important;
+  box-shadow: 0 8px 24px rgba(79, 160, 214, .15) !important; }
+.ek-sec-alt .col-md-4:nth-child(3n+2) .ek-card { background: #fff0f4 !important; }
+.ek-sec-alt .col-md-4:nth-child(3n) .ek-card { background: #eefaf4 !important; }
+
+.btn-red, .btn-red:hover {
+  background: var(--biru) !important; color: var(--teks) !important;
+  border-color: var(--biru) !important;
+  box-shadow: 0 8px 20px rgba(79, 160, 214, .3) !important;
+}
+.btn-red:hover { filter: brightness(.95); }
+.btn-red *, .ek-btn-ghost * { color: inherit !important; }
+.ek-btn-ghost { color: var(--teks) !important; border-color: var(--biru) !important; background: #fff !important; }
+.btn-outline-danger { color: var(--teks) !important; border-color: var(--biru) !important; }
+.btn-check:checked + .btn-outline-danger { background: var(--biru) !important; }
+
+.ek-box { background: #fbfdff !important; }
+footer, .footer { background: #cde9fb !important; color: var(--teks) !important; }
+footer *, .footer * { color: var(--teks) !important; }
+
+/* ---- popup: foto dan pilihan ---- */
+.ek-opsi { text-align: center; border-radius: 16px; }
+.ek-opsi .foto-opsi { width: 100%; max-width: 110px; aspect-ratio: 1; object-fit: cover; border-radius: 14px; margin: 0 auto 8px; }
+.ek-top .foto-topping { width: 44px; height: 44px; object-fit: cover; border-radius: 50%; margin-right: 10px; }
+.ek-opsi:hover { border-color: var(--biru) !important; }
+.ek-opsi.on { border-color: var(--primary) !important; background: var(--biru-muda) !important; }
+.ek-progress li.done { background: var(--biru-muda) !important; }
+
+.ek-opsi .foto-opsi { display: block !important; margin: 0 auto 8px !important; }
+
+/* hilangkan garis bawah pada semua link dan tombol */
+a, a:hover, a:focus { text-decoration: none !important; }
+
+.ek-card.ek-ringkas {
+  max-width: 100%;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.ek-ringkas .btn-red,
+.ek-ringkas .ek-btn-ghost {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
