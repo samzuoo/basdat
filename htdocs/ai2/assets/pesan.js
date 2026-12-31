@@ -73,8 +73,12 @@
         : 'tanpa topping';
       return '<div class="ek-cup"><div>' +
         '<strong>' + esc(it.produk) + ' ' + esc(it.ukuran) + '</strong>, ' + esc(it.rasa) +
-        (it.kuantitas > 1 ? '<span class="ek-qty">&times;' + it.kuantitas + '</span>' : '') +
         '<div class="small text-muted">' + top + '</div>' +
+        '<div class="ek-step my-2">' +
+        '<button type="button" data-ubah="' + it.index + '" data-d="-1" aria-label="Kurangi jumlah"' + (it.kuantitas <= 1 ? ' disabled' : '') + '>&minus;</button>' +
+        '<span>' + it.kuantitas + '</span>' +
+        '<button type="button" data-ubah="' + it.index + '" data-d="1" aria-label="Tambah jumlah"' + (it.kuantitas >= EK.maksCup ? ' disabled' : '') + '>+</button>' +
+        '</div><br>' +
         '<button type="button" class="ek-hapus" data-hapus="' + it.index + '"><i class="fas fa-trash-alt me-1"></i>Hapus</button>' +
         '</div><div class="ek-price-sm">' + rp(it.subtotal) + '</div></div>';
     }).join('');
@@ -87,6 +91,13 @@
   }
 
   $('kBody').addEventListener('click', function (e) {
+    var u = e.target.closest('[data-ubah]');
+    if (u) {
+      u.disabled = true;
+      api('ubah', { index: Number(u.getAttribute('data-ubah')), d: Number(u.getAttribute('data-d')) })
+        .then(function (j) { if (j.ok) terapkanCart(j); else { u.disabled = false; alert(j.error); } });
+      return;
+    }
     var b = e.target.closest('[data-hapus]');
     if (!b) return;
     api('hapus', { index: Number(b.getAttribute('data-hapus')) }).then(function (j) { if (j.ok) terapkanCart(j); });

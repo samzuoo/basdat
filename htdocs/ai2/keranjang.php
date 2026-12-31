@@ -63,6 +63,20 @@ if ($aksi === 'tambah') {
         unset($k[$idx]);
         keranjang_simpan($k);
     }
+} elseif ($aksi === 'ubah') {
+    // Tombol - / + di keranjang: tambah atau kurangi jumlah cup pada satu baris.
+    $idx = (int) ($in['index'] ?? -1);
+    $d   = (int) ($in['d'] ?? 0);
+    if (isset($k[$idx]) && ($d === 1 || $d === -1)) {
+        $baru = $k[$idx]['kuantitas'] + $d;
+        if ($baru > MAKS_CUP_PER_BARIS) {
+            kirim(['ok' => false, 'error' => 'Maksimal ' . MAKS_CUP_PER_BARIS . ' cup untuk pilihan yang sama.'], 422);
+        }
+        if ($baru >= 1) {
+            $k[$idx]['kuantitas'] = $baru;
+            keranjang_simpan($k);
+        }
+    }
 } elseif ($aksi === 'kosongkan') {
     keranjang_simpan([]);
 } elseif ($aksi !== 'daftar') {

@@ -27,16 +27,15 @@ $halaman = 'pesan';
 require __DIR__ . '/partials/head.php';
 require __DIR__ . '/partials/nav.php';
 ?>
-<main class="container ek-sec" style="min-height: 75vh; padding-bottom: 140px !important;">
+<main class="container ek-sec">
+  <h1 class="ek-h mb-1">Pesan</h1>
+  <p class="ek-lead">Tiap klik <strong>Tambah pesanan</strong> menambah satu pilihan cup ke keranjang. Klik <strong>Selesai pesanan</strong> untuk menjadikan semuanya satu order.</p>
 
-  
-  <h1 class="ek-h mb-4">Pesan</h1>
-  
   <?php if ($err): ?>
     <div class="alert alert-danger" role="alert"><?= e($err) ?></div>
   <?php endif; ?>
 
-  <div class="ek-card ek-ringkas d-flex flex-wrap justify-content-between align-items-center gap-3">
+  <div class="ek-card ek-ringkas">
     <div>
       <div class="small text-muted">Keranjang</div>
       <div class="ek-ringkas-isi"><span data-cart-count>0</span> cup &middot; <span data-cart-total><?= rupiah(0) ?></span></div>
@@ -47,8 +46,6 @@ require __DIR__ . '/partials/nav.php';
       <button type="submit" form="formPesan" class="btn-red"><i class="fas fa-check"></i>Selesai pesanan</button>
     </div>
   </div>
-
-  
 </main>
 
 <!-- POPUP 1: pilih cup (produk -> rasa -> ukuran -> topping) -->
@@ -96,7 +93,7 @@ require __DIR__ . '/partials/nav.php';
   window.EK = <?= json_encode($dataJs, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;
   window.EK_CSRF = <?= json_encode(csrf_token()) ?>;
 </script>
-<script src="assets/pesan.js?v=4"></script>
+<script src="assets/pesan.js?v=5"></script>
 <?php require __DIR__ . '/partials/foot.php'; ?>
 </body>
 </html>
