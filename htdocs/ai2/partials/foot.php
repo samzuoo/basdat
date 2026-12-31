@@ -17,7 +17,7 @@
       <div class="col-lg-4">
         <div class="ff-brand"><?= e(APP_NAME) ?></div>
         <span class="ff-badge">Kelompok 4</span>
-        <p class="small mb-3">Es krim dan yoghurt racikanmu sendiri.</p>
+        <p class="small mb-3">Sistem Pemesanan Es krim and Yogurt</p>
         <div class="ff-title mb-2">Contact Person</div>
         <a class="ff-wa" href="https://wa.me/62895354068252" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>0895-3540-68252</a>
       </div>
